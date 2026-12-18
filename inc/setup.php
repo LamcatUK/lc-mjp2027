@@ -27,7 +27,8 @@ function lc_mjp2027_setup() {
 	register_nav_menus(
 		array(
 			'primary' => __( 'Primary Menu', 'lc-mjp2027' ),
-			'footer'  => __( 'Footer Menu', 'lc-mjp2027' ),
+			'footer_services' => __( 'Footer Menu (Services)', 'lc-mjp2027' ),
+			'footer_sectors'  => __( 'Footer Menu (Sectors)', 'lc-mjp2027' ),
 		)
 	);
 }
@@ -55,3 +56,50 @@ function lc_mjp2027_disable_editor_notes() {
 	}
 }
 add_action( 'init', 'lc_mjp2027_disable_editor_notes', 20 );
+
+/**
+ * Mobile menu: add the email and phone to the end of the primary menu (hidden
+ * from the "lg" breakpoint up, where they sit in the header's contact row).
+ *
+ * @param string   $items Menu items HTML.
+ * @param stdClass $args  Menu args.
+ * @return string
+ */
+function lc_mjp2027_primary_menu_contact_items( $items, $args ) {
+	if ( 'primary' !== $args->theme_location ) {
+		return $items;
+	}
+
+	$items .= '<li class="nav-item nav-item--contact">' . lc_mjp2027_svg( 'mail' ) . do_shortcode( '[contact_email]' ) . '</li>';
+	$items .= '<li class="nav-item nav-item--contact">' . lc_mjp2027_svg( 'phone' ) . do_shortcode( '[contact_phone]' ) . '</li>';
+
+	return $items;
+}
+add_filter( 'wp_nav_menu_items', 'lc_mjp2027_primary_menu_contact_items', 10, 2 );
+
+/**
+ * A case study is "under" the Projects page even though WordPress doesn't know that:
+ * mark the Projects menu item as an ancestor while one is open.
+ *
+ * @param WP_Post[] $items Menu items.
+ * @return WP_Post[]
+ */
+function lc_mjp2027_projects_menu_ancestor( $items ) {
+	if ( ! is_singular( 'casestudy' ) ) {
+		return $items;
+	}
+
+	$projects = get_page_by_path( 'projects' );
+	if ( ! $projects ) {
+		return $items;
+	}
+
+	foreach ( $items as $item ) {
+		if ( 'page' === $item->object && (int) $item->object_id === (int) $projects->ID ) {
+			$item->classes[] = 'current-page-ancestor';
+		}
+	}
+
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'lc_mjp2027_projects_menu_ancestor' );

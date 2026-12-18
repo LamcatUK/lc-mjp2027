@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
-import { TextControl, TextareaControl, ToggleControl, Button, RadioControl } from '@wordpress/components';
+import { TextControl, TextareaControl, ToggleControl, Button, RadioControl, SelectControl } from '@wordpress/components';
 import SiteUrlInput from './SiteUrlInput';
 import useRowMotion from './useRowMotion';
 
@@ -205,6 +205,20 @@ export default function RepeaterField( { label, value, onChange, fields, emptyRo
 									selected={ row[ field.name ] || '' }
 									options={ field.options || [] }
 									onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+								/>
+							);
+						}
+
+						if ( 'select' === field.type ) {
+							return (
+								<SelectControl
+									key={ field.name }
+									label={ field.label }
+									hideLabelFromVision={ ! isColumn }
+									value={ row[ field.name ] || '' }
+									options={ field.options || [] }
+									onChange={ ( v ) => updateRow( index, { [ field.name ]: v } ) }
+									help={ field.help }
 								/>
 							);
 						}

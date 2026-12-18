@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lc-mjp2027/faq",
+	"title": "FAQ",
+	"category": "lc-mjp2027",
+	"icon": "editor-help",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"faqItems": { "type": "array", "default": [] }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": false,
+		"color": { "background": true, "text": true, "gradients": false }
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

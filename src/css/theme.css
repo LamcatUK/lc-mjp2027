@@ -10,6 +10,7 @@
 @import "toc.css"; /* [lc_toc], see inc/toc.php */
 @import "utilities.css"; /* generated — see src/build/generate-utilities.js, run `npm run css-generate` */
 /* @import "tables.css"; -- uncomment if this project actually needs styled tables */
-/* @import "accordion.css"; -- uncomment if this project actually needs styled accordions */
+@import "accordion.css";
 @import "blocks.css"; /* generated — concatenation of src/blocks/*.css, see src/build/generate-utilities.js */
 @import "fixed-header.css"; /* module: fixed-header */
+@import "mjp.css"; /* last, so site styling wins over the skeleton modules above */

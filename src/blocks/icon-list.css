@@ -1,0 +1,43 @@
+.icon-list__inner {
+	display: grid;
+	gap: var(--space-5);
+	align-items: start;
+}
+
+@media (min-width: 768px) {
+	.icon-list__inner {
+		grid-template-columns: 7fr 5fr;
+	}
+}
+
+.icon-list__items {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	margin-block: 0.75em;
+
+	li {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+		margin-bottom: var(--space-3);
+	}
+}
+
+.icon-list__icon {
+	flex: none;
+	width: 3rem;
+	display: grid;
+	place-content: center;
+	color: var(--col-accent-400);
+}
+
+.icon-list__icon .icon-list__svg {
+	width: 2.25rem;
+	height: 2.25rem;
+}
+
+.icon-list__label {
+	font-weight: var(--fw-700);
+	line-height: 1.5;
+}

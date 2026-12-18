@@ -1,0 +1,71 @@
+/* The index sits on the light grey page background, as on the old site */
+.project-index {
+	background-color: var(--col-secondary-100);
+}
+
+.project-index__filter {
+	margin-bottom: var(--space-4);
+
+	label {
+		display: block;
+		margin-bottom: var(--space-2);
+	}
+
+	select {
+		width: 100%;
+		max-width: 24rem;
+		padding: 0.75rem;
+		border: 1px solid var(--col-primary-200);
+		border-radius: 0;
+		background: var(--col-white);
+		font: inherit;
+	}
+}
+
+.project-index__grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: var(--space-4);
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+.project-index__grid > [hidden] {
+	display: none;
+}
+
+.project-index__link {
+	display: block;
+	color: inherit;
+
+	&:hover {
+		text-decoration: none;
+
+		.project-index__thumb img {
+			transform: scale(1.05);
+		}
+	}
+}
+
+.project-index__thumb {
+	display: block;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	background: var(--col-primary-200);
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform var(--transition);
+	}
+}
+
+.project-index__title {
+	margin-top: var(--space-3);
+	font-size: var(--fs-h4);
+	text-transform: none;
+	letter-spacing: normal;
+	color: var(--col-primary-900);
+}

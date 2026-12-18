@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lc-mjp2027/accreditations",
+	"title": "Accreditations",
+	"category": "lc-mjp2027",
+	"icon": "awards",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Accreditation & assurance"
+		},
+		"points": {
+			"type": "string",
+			"default": "Fully insured\nEnhanced DBS-checked electricians\nCertification provided on completion"
+		},
+		"backgroundColor": {
+			"type": "string"
+		},
+		"textColor": {
+			"type": "string"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": false,
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

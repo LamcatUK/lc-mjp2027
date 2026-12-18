@@ -1,0 +1,38 @@
+.text-image__inner {
+	display: grid;
+	gap: var(--space-5);
+	align-items: center;
+	padding-block: 6rem; /* old site: section py-5 plus container py-5 */
+}
+
+.text-image__media {
+	text-align: center;
+
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+}
+
+.text-image__cta {
+	margin-top: var(--space-4);
+}
+
+/* "Image then text" holds at every width, so the photo leads on phones too */
+.text-image--image-first .text-image__text {
+	order: 2;
+}
+
+@media (min-width: 768px) {
+	.text-image__inner {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.text-image--60-40 .text-image__inner {
+		grid-template-columns: 7fr 5fr;
+	}
+
+	.text-image--image-first.text-image--60-40 .text-image__inner {
+		grid-template-columns: 5fr 7fr;
+	}
+}

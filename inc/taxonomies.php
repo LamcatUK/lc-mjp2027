@@ -1,9 +1,6 @@
 <?php
 /**
- * Custom Taxonomies Registration
- *
- * Duplicate the register_taxonomy() call below (commented out) as a
- * starting point for a new taxonomy — nothing is registered by default.
+ * Custom taxonomies.
  *
  * @package lc-mjp2027
  */
@@ -15,16 +12,14 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return void
  */
-function lc_mjp2027_register_theme_taxonomies() {
-
-	/*
+function lc_mjp2027_register_taxonomies() {
 	register_taxonomy(
-		'service',
-		array( 'case_study', 'post' ),
+		'work_type',
+		array( 'casestudy' ),
 		array(
 			'labels'             => array(
-				'name'          => 'Services',
-				'singular_name' => 'Service',
+				'name'          => 'Work Types',
+				'singular_name' => 'Work Type',
 			),
 			'public'             => true,
 			'publicly_queryable' => true,
@@ -38,7 +33,5 @@ function lc_mjp2027_register_theme_taxonomies() {
 			'rewrite'            => false,
 		)
 	);
-	*/
-
 }
-add_action( 'init', 'lc_mjp2027_register_theme_taxonomies' );
+add_action( 'init', 'lc_mjp2027_register_taxonomies' );

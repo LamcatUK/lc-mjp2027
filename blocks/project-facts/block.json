@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lc-mjp2027/project-facts",
+	"title": "Project Facts",
+	"category": "lc-mjp2027",
+	"icon": "editor-table",
+	"description": "Key facts about a project (client, location, scope…).",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Project details"
+		},
+		"rows": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": false
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

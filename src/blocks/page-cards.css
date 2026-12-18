@@ -1,0 +1,168 @@
+.page-cards__grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: var(--space-3);
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+/* Image cards */
+.page-cards--image .page-cards__grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	gap: var(--space-4);
+}
+
+.page-cards__card {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	height: 100%;
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	color: var(--col-white);
+	box-shadow: var(--shadow-lg);
+	transition: box-shadow var(--transition);
+
+	&:hover {
+		box-shadow: var(--shadow-sm);
+		color: var(--col-white);
+		text-decoration: none;
+
+		.page-cards__image {
+			transform: scale(1.025);
+		}
+	}
+}
+
+.page-cards__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: -2;
+	transition: transform var(--transition);
+}
+
+.page-cards__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: hsl(224 48% 18% / 0.8);
+}
+
+.page-cards__content {
+	margin-block-start: auto;
+	padding: var(--space-3);
+}
+
+.page-cards--image .page-cards__title {
+	color: var(--col-white);
+	max-width: 15ch;
+	margin-bottom: var(--space-1);
+}
+
+.page-cards__subtitle {
+	display: block;
+}
+
+/* Link list */
+.page-cards__link {
+	position: relative;
+	display: block;
+	padding: var(--space-3) 4rem var(--space-3) var(--space-3);
+	background-color: var(--col-secondary-100);
+	color: var(--col-black);
+	border-inline-start: 8px solid var(--col-accent-400);
+	transition: var(--transition);
+
+	&:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-lg);
+		color: inherit;
+		text-decoration: none;
+
+		.page-cards__arrow {
+			transform: translateX(0.25rem);
+			opacity: 1;
+		}
+	}
+}
+
+.has-background .page-cards__link {
+	background-color: var(--col-white);
+}
+
+.page-cards--list .page-cards__title {
+	margin: 0;
+	font-size: var(--fs-h4);
+}
+
+.page-cards__arrow {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: var(--space-3);
+	display: flex;
+	align-items: center;
+	color: var(--col-accent-400);
+	opacity: 0.7;
+	transition: var(--transition);
+
+	.icon {
+		width: 2rem;
+		height: 2rem;
+	}
+}
+
+/* Heading beside the list (home page "Who we work with") */
+.page-cards--split .page-cards__layout {
+	display: grid;
+	gap: var(--space-5);
+	align-items: start;
+}
+
+.page-cards--split .page-cards__grid {
+	grid-template-columns: 1fr;
+}
+
+.page-cards--split .section__head {
+	margin-bottom: 0;
+}
+
+@media (min-width: 992px) {
+	.page-cards--split .page-cards__layout {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.page-cards .lead-in {
+	max-width: 106ch;
+}
+
+/* Image cards read as links: stronger text scrim and an arrow */
+.page-cards__overlay {
+	background: linear-gradient(to top, hsl(224 48% 18% / 0.92), hsl(224 48% 18% / 0.7));
+}
+
+.page-cards__more {
+	position: absolute;
+	inset: auto var(--space-3) var(--space-3) auto;
+	color: var(--col-accent-400);
+	transition: var(--transition);
+
+	.icon {
+		width: 1.75rem;
+		height: 1.75rem;
+	}
+}
+
+.page-cards__card:hover .page-cards__more {
+	transform: translateX(0.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.page-cards__card:hover .page-cards__more {
+		transform: none;
+	}
+}

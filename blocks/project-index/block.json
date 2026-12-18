@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lc-mjp2027/project-index",
+	"title": "Project Index",
+	"category": "lc-mjp2027",
+	"icon": "grid-view",
+	"description": "All case studies in a grid, filterable by work type.",
+	"attributes": {
+		"showFilter": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": false
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

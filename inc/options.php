@@ -81,8 +81,7 @@ function lc_mjp2027_register_settings_page() {
 	add_settings_section( 'lc_mjp2027_social', 'Social', '__return_false', 'theme-general-settings' );
 	add_settings_section( 'lc_mjp2027_tracking', 'Tracking & Verification', '__return_false', 'theme-general-settings' );
 	add_settings_section( 'lc_mjp2027_scripts', 'Scripts', '__return_false', 'theme-general-settings' );
-	add_settings_section( 'lc_mjp2027_gallery', 'Gallery', '__return_false', 'theme-general-settings' );
-	add_settings_section( 'lc_mjp2027_repeater', 'Repeater', '__return_false', 'theme-general-settings' );
+	add_settings_section( 'lc_mjp2027_schema', 'Business Schema', '__return_false', 'theme-general-settings' );
 
 	$fields = array(
 		'email'                     => array(
@@ -94,6 +93,17 @@ function lc_mjp2027_register_settings_page() {
 			'label'   => 'Phone',
 			'type'    => 'text',
 			'section' => 'lc_mjp2027_general',
+		),
+		'address'                   => array(
+			'label'   => 'Address',
+			'type'    => 'textarea',
+			'section' => 'lc_mjp2027_general',
+		),
+		'complaints_policy_url'     => array(
+			'label'       => 'Complaints Policy URL',
+			'type'        => 'url',
+			'section'     => 'lc_mjp2027_general',
+			'description' => 'Linked from the footer.',
 		),
 		'facebook_url'              => array(
 			'label'       => 'Facebook URL',
@@ -160,27 +170,40 @@ function lc_mjp2027_register_settings_page() {
 			'default'     => '1',
 			'description' => 'On by default, matching GA/GTM — keeps the team\'s own traffic out of whatever these scripts measure. Untick if a slot holds something every visitor should see, e.g. a chat widget.',
 		),
-		'example_gallery'           => array(
-			'label'       => 'Example Gallery',
-			'type'        => 'gallery',
-			'section'     => 'lc_mjp2027_gallery',
-			'description' => 'A fixed multi-image list — e.g. accreditation badges, a logo strip. Read with lc_mjp2027_get_repeater_setting-style helper of your own.',
+		'schema_business_type'      => array(
+			'label'   => 'Business Type',
+			'type'    => 'text',
+			'section' => 'lc_mjp2027_schema',
 		),
-		'example_repeater'          => array(
-			'label'       => 'Example Repeater',
-			'type'        => 'repeater',
-			'section'     => 'lc_mjp2027_repeater',
-			'sub_fields'  => array(
-				'name' => array(
-					'label' => 'Name',
-					'type'  => 'text',
-				),
-				'logo' => array(
-					'label' => 'Logo',
-					'type'  => 'image',
-				),
-			),
-			'description' => 'Genuinely repeating structured rows — e.g. a client-logo list. Read with lc_mjp2027_get_repeater_setting( \'example_repeater\' ).',
+		'schema_street_address'     => array(
+			'label'   => 'Street Address',
+			'type'    => 'text',
+			'section' => 'lc_mjp2027_schema',
+		),
+		'schema_locality'           => array(
+			'label'   => 'Locality',
+			'type'    => 'text',
+			'section' => 'lc_mjp2027_schema',
+		),
+		'schema_postal_code'        => array(
+			'label'   => 'Postal Code',
+			'type'    => 'text',
+			'section' => 'lc_mjp2027_schema',
+		),
+		'schema_latitude'           => array(
+			'label'   => 'Latitude',
+			'type'    => 'text',
+			'section' => 'lc_mjp2027_schema',
+		),
+		'schema_longitude'          => array(
+			'label'   => 'Longitude',
+			'type'    => 'text',
+			'section' => 'lc_mjp2027_schema',
+		),
+		'schema_price_range'        => array(
+			'label'   => 'Price Range',
+			'type'    => 'text',
+			'section' => 'lc_mjp2027_schema',
 		),
 	);
 

@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lc-mjp2027/related-projects",
+	"title": "Related Projects",
+	"category": "lc-mjp2027",
+	"icon": "randomize",
+	"description": "Other case studies of the same work type. Shown automatically at the foot of every case study.",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Related projects"
+		},
+		"count": {
+			"type": "number",
+			"default": 3
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": false
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

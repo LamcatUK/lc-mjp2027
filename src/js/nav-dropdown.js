@@ -29,6 +29,9 @@ export function initNavDropdowns() {
 			const isOpen = menu.classList.toggle('is-open');
 			toggle.setAttribute('aria-expanded', String(isOpen));
 			closeAllExcept(toggle);
+			// Focus the toggle on open, as the old site's Bootstrap dropdown did — with the
+			// focus ring below this gives the same visible state.
+			if (isOpen) toggle.focus();
 		});
 	});
 

@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lc-mjp2027/cards",
+	"title": "Cards",
+	"category": "lc-mjp2027",
+	"icon": "columns",
+	"description": "Card grid, numbered steps or a tick-list strip.",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "cards"
+		},
+		"columns": {
+			"type": "string",
+			"default": "3"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"headingAlign": {
+			"type": "string",
+			"default": "left"
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": []
+		},
+		"backgroundColor": {
+			"type": "string"
+		},
+		"textColor": {
+			"type": "string"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": false,
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

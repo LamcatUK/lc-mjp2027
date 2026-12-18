@@ -1,0 +1,65 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lc-mjp2027/page-cards",
+	"title": "Page Cards",
+	"category": "lc-mjp2027",
+	"icon": "screenoptions",
+	"description": "Cards or a link list of child pages (services, sectors…) or a hand-picked set of pages.",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"default": "image"
+		},
+		"source": {
+			"type": "string",
+			"default": "children"
+		},
+		"parent": {
+			"type": "number",
+			"default": 0
+		},
+		"pages": {
+			"type": "array",
+			"default": []
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"headingLevel": {
+			"type": "string",
+			"default": "h2"
+		},
+		"headingAlign": {
+			"type": "string",
+			"default": "center"
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"backgroundColor": {
+			"type": "string"
+		},
+		"textColor": {
+			"type": "string"
+		},
+		"smallHeading": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": false,
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

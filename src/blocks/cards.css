@@ -1,0 +1,190 @@
+.cards__grid {
+	display: grid;
+	gap: var(--space-3);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+	.cards--2 .cards__grid { grid-template-columns: repeat(2, 1fr); }
+	.cards--panels .cards__grid { gap: var(--space-5); }
+	.cards--3 .cards__grid { grid-template-columns: repeat(3, 1fr); }
+	.cards--4 .cards__grid { grid-template-columns: repeat(2, 1fr); }
+	.cards--numbered .cards__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 992px) {
+	.cards--4 .cards__grid { grid-template-columns: repeat(4, 1fr); }
+	.cards--numbered .cards__grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.cards__card {
+	position: relative;
+	display: block;
+	height: 100%;
+	padding: var(--space-3);
+	background-color: var(--col-secondary-100);
+	color: var(--col-black);
+	border-inline-start: 8px solid var(--col-accent-400);
+	transition: var(--transition);
+
+	h3 {
+		font-size: var(--fs-h4);
+		line-height: 1.1;
+		margin-bottom: var(--space-2);
+	}
+}
+
+.cards__text > :last-child {
+	margin-bottom: 0;
+}
+
+.has-background .cards__card {
+	background-color: var(--col-white);
+}
+
+.cards__card--linked .cards__text {
+	padding-inline-end: 3rem;
+}
+
+.cards__card--linked {
+
+	&:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-lg);
+		color: inherit;
+		text-decoration: none;
+
+		.cards__arrow {
+			transform: translateX(0.25rem);
+			opacity: 1;
+		}
+	}
+}
+
+.cards__arrow {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: var(--space-3);
+	display: flex;
+	align-items: center;
+	color: var(--col-accent-400);
+	opacity: 0.7;
+	transition: var(--transition);
+
+	.icon {
+		width: 2rem;
+		height: 2rem;
+	}
+}
+
+/* Numbered steps — text sits straight on the section background */
+.cards--numbered .cards__card,
+.cards--numbered.has-background .cards__card {
+	border-inline-start: 0;
+	background-color: transparent;
+	color: inherit;
+	text-align: center;
+	padding: var(--space-4);
+}
+
+.cards__number {
+	font-family: var(--font-family-heading);
+	font-size: var(--fs-h1);
+	font-weight: var(--fw-700);
+	color: var(--col-accent-400);
+	line-height: 1;
+	margin-bottom: var(--space-2);
+}
+
+/* Tick strip */
+.cards--ticks .section {
+	padding-block: var(--space-4);
+}
+
+.cards--ticks .cards__grid {
+	grid-template-columns: repeat(2, 1fr);
+	gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+	.cards--ticks .cards__grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+.cards__tick {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-2);
+	text-align: center;
+	font-weight: var(--fw-600);
+}
+
+.cards__tick .cards__tick-icon {
+	width: 2.5rem;
+	height: 2.5rem;
+	color: var(--col-accent-400);
+}
+
+/* Panels — two white boxes, longer rich text, no accent edge */
+.cards--panels .cards__card,
+.cards--panels.has-background .cards__card {
+	background-color: var(--col-white);
+	border-inline-start: 0;
+	padding: var(--space-4);
+	box-shadow: var(--shadow-sm);
+}
+
+.cards--panels .section {
+	padding-block: var(--space-5);
+}
+
+/* Heading spacing: tight under a bare heading, roomier under an intro paragraph.
+   Cards use a tighter 1.5rem under their intro, as the old site did. */
+.section__head {
+	margin-bottom: 0;
+}
+
+.section__head > h2,
+.section__head > h3 {
+	margin-bottom: var(--space-2);
+}
+
+.section__head:has(.lead-in) {
+	margin-bottom: var(--space-5);
+}
+
+.cards .section__head,
+.cards .section__head:has(.lead-in) {
+	margin-bottom: var(--space-4);
+}
+
+.section__head .lead-in {
+	margin-bottom: 0;
+}
+
+.project-carousel .section__head:has(.lead-in) {
+	margin-bottom: var(--space-4);
+}
+
+.cards--panels .cards__card h3 {
+	font-size: var(--fs-h3);
+}
+
+.cards--panels .cards__text > :last-child {
+	margin-bottom: 0.75em;
+}
+
+.cards--numbered .section {
+	padding-block: 3.5rem;
+}
+
+.cards--numbered .cards__number {
+	font-size: 3.5rem;
+	line-height: 1.2;
+}
+
+.cards--numbered .cards__card h3 {
+	margin-bottom: var(--space-3);
+}

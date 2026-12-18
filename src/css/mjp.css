@@ -1,0 +1,918 @@
+/*
+ * MJP site styling — fonts, type, buttons, header, footer and the small
+ * helpers the blocks share. Block-specific CSS lives in src/blocks/*.css.
+ */
+
+/* ---------- Fonts ---------- */
+@font-face {
+	font-display: swap;
+	font-family: "Work Sans";
+	font-style: normal;
+	font-weight: 600;
+	src: url("../fonts/work-sans-v24-latin-600.woff2") format("woff2");
+}
+@font-face {
+	font-display: swap;
+	font-family: "Lato";
+	font-style: normal;
+	font-weight: 300;
+	src: url("../fonts/lato-v25-latin-300.woff2") format("woff2");
+}
+@font-face {
+	font-display: swap;
+	font-family: "Lato";
+	font-style: normal;
+	font-weight: 400;
+	src: url("../fonts/lato-v25-latin-400.woff2") format("woff2");
+}
+@font-face {
+	font-display: swap;
+	font-family: "Lato";
+	font-style: normal;
+	font-weight: 700;
+	src: url("../fonts/lato-v25-latin-700.woff2") format("woff2");
+}
+
+/* ---------- Link and focus colours ----------
+   Gold (accent-400) is 1.9:1 on white, so link text and focus rings on light
+   surfaces use a darker gold (5.6:1 on white, 5.1:1 on the light grey). Dark
+   surfaces keep the bright gold, which is 7.9:1 on the navy. */
+:root {
+	--col-accent-700: hsl(42 91% 28%);
+	--col-accent-900: hsl(42 91% 20%);
+	--link: var(--col-accent-700);
+	--link-hover: var(--col-accent-900);
+
+	/* Neutral aliases the skeleton's own components refer to */
+	--col-grey-100: var(--col-secondary-100);
+	--col-grey-200: var(--col-primary-200);
+	--col-grey-300: hsl(220 9% 46%); /* field and control edges: 4.6:1 on white */
+	--col-grey-700: hsl(0 0% 29%);
+}
+
+#masthead,
+#footer,
+.hero--banner,
+.cta-banner,
+.project-facts,
+.lightbox,
+.has-primary-900-background-color {
+	--link: var(--col-accent-400);
+	--link-hover: var(--col-accent-400-hover);
+}
+
+/* ---------- Type ---------- */
+body {
+	font-weight: var(--fw-300);
+	font-variant-ligatures: none;
+	text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-family-heading);
+	font-weight: var(--fw-600);
+	text-wrap: balance;
+}
+
+h1,
+h2 {
+	text-transform: uppercase;
+}
+
+h1 {
+	letter-spacing: -0.01em;
+	line-height: 1.1;
+}
+
+h2 {
+	letter-spacing: -0.005em;
+	line-height: 1.1;
+}
+
+h3,
+h4 {
+	line-height: 1.25;
+}
+
+.h1 { font-size: var(--fs-h1); }
+.h2 { font-size: var(--fs-h2); }
+.h3 { font-size: var(--fs-h3); }
+.h4 { font-size: var(--fs-h4); }
+.h5 { font-size: var(--fs-h5); }
+.h6 { font-size: var(--fs-h6); }
+
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+	font-family: var(--font-family-heading);
+	font-weight: var(--fw-600);
+	line-height: 1.25;
+}
+
+strong,
+b {
+	font-weight: var(--fw-700);
+}
+
+a {
+	color: var(--link);
+	text-decoration: none;
+
+	&:hover {
+		color: var(--link-hover);
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--link);
+		outline-offset: 2px;
+	}
+}
+
+/* Inline links in running text are regular weight, not the light body weight */
+p a:not(.btn),
+main li a:not([class]) {
+	font-weight: var(--fw-400);
+}
+
+/* Intro / lede copy under a heading */
+.lead-in {
+	max-width: 72ch;
+	text-wrap: balance;
+}
+
+.text-center .lead-in {
+	margin-inline: auto;
+}
+
+/* ---------- Colour classes (core block colour supports + legacy slugs) ---------- */
+.has-white-background-color { background-color: var(--col-white); }
+.has-black-background-color { background-color: var(--col-black); }
+.has-primary-900-background-color { background-color: var(--col-primary-900); }
+.has-primary-200-background-color { background-color: var(--col-primary-200); }
+.has-secondary-100-background-color { background-color: var(--col-secondary-100); }
+.has-accent-400-background-color { background-color: var(--col-accent-400); }
+.has-white-color { color: var(--col-white); }
+.has-black-color { color: var(--col-black); }
+.has-primary-900-color { color: var(--col-primary-900); }
+.has-primary-200-color { color: var(--col-primary-200); }
+.has-secondary-100-color { color: var(--col-secondary-100); }
+.has-accent-400-color { color: var(--col-accent-400); }
+
+/* ---------- Buttons ---------- */
+.btn,
+.wpcf7-submit {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: 0.75rem 1.5rem;
+	border: 1px solid var(--col-accent-400);
+	border-radius: 0;
+	background-color: var(--col-accent-400);
+	color: var(--col-black); /* white on gold was 1.9:1; black is 10.9:1 */
+	font-family: var(--font-family-heading);
+	font-weight: var(--fw-600);
+	font-size: var(--fs-small);
+	line-height: 1;
+	text-transform: uppercase;
+	text-decoration: none;
+	box-shadow: var(--shadow-lg);
+	cursor: pointer;
+	transition:
+		background-color 160ms ease,
+		box-shadow 160ms ease,
+		transform 160ms ease;
+
+	&:hover {
+		background-color: var(--col-accent-400-hover);
+		border-color: var(--col-accent-400-hover);
+		color: var(--col-black); /* the old site's buttons turn black on hover */
+		text-decoration: none;
+	}
+
+	&:active {
+		background-color: var(--col-accent-400-active);
+		border-color: var(--col-accent-400-active);
+		box-shadow: var(--shadow-sm);
+		transform: translateY(1px);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--link);
+		outline-offset: 2px;
+	}
+
+	svg {
+		width: 1em;
+		height: 1em;
+		flex: none;
+	}
+}
+
+.btn--outline {
+	background-color: transparent;
+	color: var(--col-accent-700);
+
+	&:hover {
+		color: var(--col-black);
+	}
+}
+
+/* ---------- Icons ---------- */
+.icon {
+	display: inline-block;
+	width: 1.25em;
+	height: 1.25em;
+	vertical-align: -0.2em;
+	flex: none;
+}
+
+/* ---------- Header ---------- */
+#masthead {
+	background-color: var(--col-primary-900);
+	color: var(--col-white);
+	font-family: var(--font-family-heading);
+	box-shadow: none;
+	border: 0;
+	transition: background-color var(--transition);
+
+	.navbar {
+		gap: var(--space-4);
+	}
+
+	.navbar-brand {
+		display: block;
+		line-height: 0;
+		color: inherit;
+
+		img {
+			display: block;
+			height: 50px;
+			width: auto;
+		}
+	}
+
+	.navbar-brand img.navbar-brand__full {
+		display: none;
+	}
+
+	.navbar-toggler {
+		border-color: var(--col-accent-400);
+		color: var(--col-accent-400);
+	}
+
+	.navbar-contact {
+		display: none;
+		justify-content: flex-end;
+		gap: var(--space-4);
+		font-size: var(--fs-small);
+		font-family: var(--font-family-heading);
+		font-weight: var(--fw-600);
+		margin: 0 0 var(--space-2);
+
+		a {
+			color: var(--col-white);
+			font-weight: var(--fw-600);
+			text-decoration: none;
+			transition: color var(--transition);
+
+			&:hover,
+			&:focus-visible {
+				color: var(--col-accent-400);
+				text-decoration: none;
+			}
+		}
+	}
+
+	.navbar-contact .icon {
+		color: var(--col-accent-400);
+		margin-inline-end: var(--space-1);
+	}
+
+	.nav-link {
+		color: var(--col-white);
+		font-size: var(--fs-small);
+		font-weight: var(--fw-600);
+		text-transform: uppercase;
+		padding: var(--space-3) 0;
+		transition: color var(--transition);
+
+		&:hover,
+		&:focus-visible {
+			color: var(--col-accent-400);
+			text-decoration: none;
+		}
+	}
+
+	.nav-link.active,
+	.nav-link[aria-current="page"] {
+		color: var(--col-accent-400);
+	}
+
+	.navbar-collapse.is-open {
+		background-color: var(--col-primary-900);
+		border-top-color: hsl(0 0% 100% / 0.15);
+		/* the open mobile menu fills the screen, as on the old site */
+		min-height: calc(100svh - var(--nav-height));
+
+		.navbar-nav {
+			gap: 0;
+		}
+
+		.nav-link {
+			font-size: var(--fs-h4);
+			padding-block: var(--space-3);
+		}
+
+		.dropdown-menu a {
+			font-size: var(--fs-base);
+		}
+	}
+
+	/* Dropdown panel — white, as on the old site */
+	.dropdown-menu {
+		background-color: var(--col-white);
+		border: 1px solid hsl(0 0% 0% / 0.176);
+		border-radius: 6px;
+		padding: 0.5rem 0;
+		margin-top: 2px;
+		box-shadow: none;
+		min-width: 10rem;
+		margin-inline: 0;
+
+		a {
+			display: block;
+			padding: 0.25rem 1rem;
+			color: #212529;
+			font-size: var(--fs-small);
+			font-weight: var(--fw-400);
+			line-height: 1.5;
+			text-transform: uppercase;
+			white-space: nowrap;
+
+			&:hover,
+			&:focus-visible {
+				background-color: hsl(210 14% 93% / 0.21);
+				color: #202428;
+				text-decoration: none;
+			}
+
+			/* the page you are on, inside an open dropdown */
+			&.active {
+				color: var(--col-accent-900);
+				font-weight: var(--fw-700);
+			}
+		}
+	}
+
+	/* Triangle caret in place of the walker's chevron; the open toggle goes gold */
+	.dropdown-toggle {
+		justify-content: flex-start;
+		width: auto;
+		font-family: inherit;
+		color: var(--col-white);
+	}
+
+	.dropdown-toggle svg {
+		display: none;
+	}
+
+	.dropdown-toggle::after {
+		content: "";
+		display: inline-block;
+		margin-inline-start: 0.255em;
+		vertical-align: 0.255em;
+		border-top: 0.3em solid;
+		border-right: 0.3em solid transparent;
+		border-left: 0.3em solid transparent;
+	}
+
+	.dropdown-toggle[aria-expanded="true"] {
+		color: var(--col-accent-400);
+	}
+
+	.nav-link:focus-visible,
+	.dropdown-toggle:focus-visible {
+		outline: 2px solid var(--col-accent-400);
+		outline-offset: 2px;
+	}
+}
+
+@media (min-width: 992px) {
+	#masthead {
+		.navbar-collapse {
+			margin-inline-start: auto;
+		}
+
+		.navbar-contact {
+			display: flex;
+		}
+
+		.navbar-nav {
+			gap: clamp(1.5rem, 6.9vw, 6rem);
+		}
+
+		.nav-link {
+			padding-block: var(--space-1);
+		}
+	}
+}
+
+/* Home page: the header sits transparent over the banner hero and turns navy
+   once the page is scrolled (or the mobile menu is open) — see
+   src/js/header-scroll.js. Every other page keeps it navy. */
+body.homepage #masthead:not(.is-scrolled):not(.is-menu-open) {
+	background-color: transparent;
+}
+
+/* The fixed header is exactly --nav-height tall; the skeleton's extra 1px of
+   padding left a white hairline between header and content. */
+main {
+	padding-top: var(--nav-height);
+}
+
+body.homepage main {
+	padding-top: 0;
+}
+
+body.homepage .hero--banner .hero__inner {
+	padding-top: var(--nav-height);
+}
+
+@media (min-width: 1400px) {
+	#masthead {
+		.navbar-brand img.navbar-brand__full {
+			display: block;
+		}
+
+		.navbar-brand img.navbar-brand__mark {
+			display: none;
+		}
+	}
+}
+
+/* ---------- Footer ---------- */
+#footer {
+	margin-top: 0;
+	padding-block: var(--space-5) var(--space-3);
+	background-color: var(--col-primary-900);
+	color: var(--col-white);
+	font-size: var(--fs-small);
+
+	a {
+		color: var(--col-white);
+		transition: color var(--transition);
+
+		&:hover {
+			color: var(--col-accent-400);
+			text-decoration: none;
+		}
+	}
+
+	.footer-title {
+		font-family: var(--font-family-heading);
+		font-weight: var(--fw-600);
+		font-size: var(--fs-base);
+		text-transform: uppercase;
+		margin-bottom: var(--space-2);
+	}
+
+	.footer-menu {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+
+		li {
+			margin-bottom: var(--space-1);
+		}
+	}
+
+	.footer-contact {
+		list-style: none;
+		margin: 0 0 var(--space-4);
+		padding: 0;
+
+		li {
+			display: flex;
+			gap: var(--space-2);
+			margin-bottom: var(--space-2);
+		}
+
+		.icon {
+			color: var(--col-accent-400);
+			margin-top: 0.15em;
+		}
+	}
+
+	.footer-badges {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+		margin-top: var(--space-4);
+
+		img {
+			display: block;
+			height: auto;
+		}
+
+		> img {
+			width: 118px;
+		}
+
+		a img {
+			width: 80px;
+		}
+	}
+
+	.social-icons a {
+		color: var(--col-accent-400);
+
+		&:hover {
+			color: var(--col-white);
+		}
+	}
+
+	.colophon {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-top: var(--space-4);
+		padding-top: var(--space-2);
+		border-top: 1px solid hsl(0 0% 100% / 0.2);
+		font-size: var(--fs-tiny);
+		color: var(--col-secondary-100);
+	}
+}
+
+#footer-top {
+	display: none;
+}
+
+/* ---------- Shared block helpers ---------- */
+.section {
+	padding-block: var(--space-5);
+}
+
+.section__head.text-center {
+	text-align: center;
+}
+
+.badges {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3);
+
+	img {
+		display: block;
+		max-width: 180px;
+		max-height: 90px;
+		width: auto;
+		height: auto;
+	}
+}
+
+.image-16x9,
+.image-3x4 {
+	position: relative;
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	box-shadow: var(--shadow-lg);
+	transition: box-shadow var(--transition);
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform var(--transition);
+	}
+
+	&:hover {
+		box-shadow: var(--shadow-sm);
+
+		img {
+			transform: scale(1.025);
+		}
+	}
+}
+
+.image-16x9 {
+	aspect-ratio: 16 / 9;
+}
+
+.image-3x4 {
+	aspect-ratio: 3 / 4;
+}
+
+.ds-active {
+	box-shadow: var(--shadow-sm);
+}
+
+/* Contact Form 7 */
+.wpcf7 {
+	input[type="text"],
+	input[type="email"],
+	input[type="tel"],
+	textarea,
+	select {
+		width: 100%;
+		padding: 0.375rem 0.75rem;
+		border: 1px solid var(--col-primary-200);
+		border-radius: 0;
+		background: var(--col-white);
+		font: inherit;
+		font-size: 1rem;
+	}
+
+	textarea {
+		min-height: 158px;
+	}
+
+	label {
+		display: block;
+		margin-bottom: var(--space-3);
+	}
+
+	.form-label,
+	label > br + * {
+		margin-bottom: var(--space-2);
+	}
+
+	.wpcf7-not-valid-tip,
+	.wpcf7-response-output {
+		font-size: var(--fs-small);
+	}
+}
+
+/* Page not found */
+.page-404 {
+	padding-block: var(--space-6);
+	text-align: center;
+}
+
+/* Grid children must be allowed to shrink below their content width, or wide
+   content (a carousel track, a form row) pushes the page sideways on mobile. */
+.row > *,
+.testimonials__layout > *,
+.contact__inner > *,
+.icon-list__inner > *,
+.text-image__inner > *,
+.hero__inner > * {
+	min-width: 0;
+}
+
+.carousel {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.wpcf7 {
+	max-width: 100%;
+
+	.row {
+		display: grid;
+		grid-template-columns: 1fr;
+	}
+
+	@media (min-width: 576px) {
+		.row {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	[class*="col-"] {
+		grid-column: auto;
+	}
+
+	.col-12 {
+		grid-column: 1 / -1;
+	}
+}
+
+.social-icons {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	font-size: var(--fs-h3);
+}
+
+#footer .social-icons-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3);
+	margin-bottom: var(--space-4);
+}
+
+.breadcrumbs {
+	padding-block: var(--space-3);
+	font-size: var(--fs-small);
+}
+
+.breadcrumbs a {
+	color: var(--col-black);
+	font-weight: var(--fw-600);
+}
+
+/* Contact items appended to the mobile menu (see lc_mjp2027_primary_menu_contact_items) */
+#masthead .nav-item--contact {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding-block: var(--space-2);
+	font-size: var(--fs-h4);
+
+	a {
+		color: var(--col-white);
+		font-weight: var(--fw-600);
+	}
+
+	.icon {
+		color: var(--col-accent-400);
+	}
+}
+
+@media (min-width: 992px) {
+	#masthead .nav-item--contact {
+		display: none;
+	}
+}
+
+/* ---------- Accessibility pass ---------- */
+
+/* Touch targets: at least 44px for the controls people tap */
+#masthead .navbar-toggler {
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	justify-content: center;
+}
+
+#masthead .navbar-contact a,
+#footer .footer-menu a,
+#footer .social-icons a {
+	display: inline-block;
+	padding-block: 0.25rem;
+}
+
+#footer .footer-menu a {
+	padding-block: 0.375rem;
+}
+
+#footer .footer-menu li {
+	margin-bottom: 0;
+}
+
+/* Mobile call button in the header: the number is the point of the site */
+#masthead .navbar-call {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	margin-inline-start: auto;
+	border: 1px solid var(--col-accent-400);
+	color: var(--col-accent-400);
+
+	.icon {
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--col-accent-400);
+		color: var(--col-black);
+		text-decoration: none;
+	}
+}
+
+@media (min-width: 992px) {
+	#masthead .navbar-call {
+		display: none;
+	}
+}
+
+#masthead .nav-item--contact a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+}
+
+/* Reading width: running text never runs past about 75 characters (66ch of this face) */
+.text-image__text p,
+.icon-list__text p,
+.case-study__card p,
+main > .container > p,
+main > .container > ul,
+main > .container > ol {
+	max-width: 66ch;
+}
+
+/* Hover motion off for people who ask for less movement. Colour and shadow
+   changes stay, because they carry the state. */
+@media (prefers-reduced-motion: reduce) {
+	.cards__card--linked:hover,
+	.page-cards__link:hover,
+	.btn:active {
+		transform: none;
+	}
+
+	.image-16x9:hover img,
+	.image-3x4:hover img,
+	.page-cards__card:hover .page-cards__image,
+	.project-index__link:hover .project-index__thumb img {
+		transform: none;
+	}
+
+	.cards__card--linked:hover .cards__arrow,
+	.page-cards__link:hover .page-cards__arrow {
+		transform: none;
+	}
+
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* Contact form: file input and consent checkbox match the other fields */
+.wpcf7 {
+	input[type="file"] {
+		width: 100%;
+		padding: 0.375rem 0.75rem;
+		border: 1px solid var(--col-primary-200);
+		background: var(--col-white);
+		font: inherit;
+		font-size: 1rem;
+	}
+
+	input[type="file"]::file-selector-button {
+		margin-inline-end: var(--space-3);
+		padding: 0.375rem 0.75rem;
+		border: 1px solid var(--col-primary-200);
+		background: var(--col-secondary-100);
+		font: inherit;
+		cursor: pointer;
+	}
+
+	input[type="checkbox"] {
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-inline-end: var(--space-2);
+		accent-color: var(--col-primary-900);
+		vertical-align: -0.25rem;
+	}
+
+	.wpcf7-acceptance label {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-2);
+	}
+}
+
+/* No lone word on the last line of a paragraph */
+p,
+li,
+figcaption,
+blockquote {
+	text-wrap: pretty;
+}
+
+/* Caption text: the skeleton's grey was 4.3:1 on the light grey; this is 8:1 */
+figcaption {
+	color: var(--col-grey-700);
+}
+
+/* Buttons and form fields are at least 44px tall */
+.btn,
+.wpcf7-submit {
+	min-height: 2.75rem;
+}
+
+.wpcf7 input[type="text"],
+.wpcf7 input[type="email"],
+.wpcf7 input[type="tel"],
+.wpcf7 select {
+	min-height: 2.75rem;
+}
+
+/* Field edges need 3:1 against the surface (the faint blue-grey was 1.3:1) */
+.wpcf7 input[type="text"],
+.wpcf7 input[type="email"],
+.wpcf7 input[type="tel"],
+.wpcf7 input[type="file"],
+.wpcf7 textarea,
+.wpcf7 select {
+	border-color: hsl(220 9% 46%);
+}

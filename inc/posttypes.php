@@ -2,9 +2,6 @@
 /**
  * Custom Post Types Registration
  *
- * Duplicate one of the register_post_type() calls below (commented out) as
- * a starting point for a new post type — nothing is registered by default.
- *
  * @package lc-mjp2027
  */
 
@@ -13,15 +10,16 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register custom post types for the theme.
  *
+ * The case study post type keeps the legacy `casestudy` slug and /projects/
+ * rewrite so existing content and URLs carry straight across.
+ *
  * @return void
  */
 function lc_mjp2027_register_post_types() {
-
-	/*
 	register_post_type(
-		'case_study',
+		'casestudy',
 		array(
-			'labels'          => array(
+			'labels'             => array(
 				'name'               => 'Case Studies',
 				'singular_name'      => 'Case Study',
 				'add_new_item'       => 'Add New Case Study',
@@ -32,55 +30,62 @@ function lc_mjp2027_register_post_types() {
 				'not_found'          => 'No case studies found',
 				'not_found_in_trash' => 'No case studies in trash',
 			),
-			'has_archive'     => false,
-			'public'          => true,
-			'show_ui'         => true,
-			'show_in_menu'    => true,
-			'show_in_rest'    => true,
-			'menu_position'   => 26,
-			'menu_icon'       => 'dashicons-portfolio',
-			'supports'        => array( 'title', 'editor', 'thumbnail' ),
-			'capability_type' => 'post',
-			'map_meta_cap'    => true,
-			'rewrite'         => array(
-				'slug'       => 'case-studies',
+			'has_archive'        => false,
+			'publicly_queryable' => true,
+			'public'             => true,
+			'show_ui'            => true,
+			'show_in_menu'       => true,
+			'show_in_rest'       => true,
+			'menu_position'      => 25,
+			'menu_icon'          => 'dashicons-portfolio',
+			'supports'           => array( 'title', 'thumbnail', 'editor' ),
+			'capability_type'    => 'post',
+			'map_meta_cap'       => true,
+			'rewrite'            => array(
+				'slug'       => 'projects',
 				'with_front' => false,
 			),
 		)
 	);
-	*/
-
 }
 add_action( 'init', 'lc_mjp2027_register_post_types' );
 
 /**
- * Serve page.php for singular views of any custom post type that has no
- * single-{post_type}.php of its own, instead of falling back to the
- * generic single.php. CPT content in this theme is built from the same
- * blocks as pages — single.php's auto-printed <h1>/date and
- * .container/<article> wrapper are built for classic blog posts, not
- * block-built layouts, and would clash with a block's own heading (e.g.
- * CB Hero).
+ * Page subtitle — the one-line description shown under a page's name on the
+ * Page Cards block. Editable from the "Page Subtitle" panel (js/page-subtitle.js).
  *
- * Only steps in when WordPress's own template hierarchy has already fallen
- * through to the generic single.php ($template's basename) — a project can
- * still add single-{post_type}.php for a CPT that genuinely needs its own
- * markup and this filter won't touch it. Regular WP posts are untouched
- * too (is_singular( 'post' ) is excluded), so blog posts keep using
- * single.php as normal.
- *
- * @param string $template Template path WordPress would otherwise use.
- * @return string
+ * @return void
  */
-function lc_mjp2027_use_page_template_for_cpts( $template ) {
-	if ( is_singular() && ! is_page() && ! is_singular( 'post' ) && 'single.php' === basename( $template ) ) {
-		$page_template = get_query_template( 'page' );
-
-		if ( $page_template ) {
-			return $page_template;
-		}
-	}
-
-	return $template;
+function lc_mjp2027_register_subtitle_meta() {
+	register_post_meta(
+		'page',
+		'subtitle',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'sanitize_text_field',
+			'auth_callback'     => static function () {
+				return current_user_can( 'edit_posts' );
+			},
+		)
+	);
 }
-add_filter( 'template_include', 'lc_mjp2027_use_page_template_for_cpts' );
+add_action( 'init', 'lc_mjp2027_register_subtitle_meta' );
+
+/**
+ * Load the Page Subtitle panel in the block editor (plain script, no build step).
+ *
+ * @return void
+ */
+function lc_mjp2027_enqueue_subtitle_panel() {
+	$rel = '/js/page-subtitle.js';
+	wp_enqueue_script(
+		'lc-mjp2027-page-subtitle',
+		get_template_directory_uri() . $rel,
+		array( 'wp-plugins', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-core-data' ),
+		filemtime( get_template_directory() . $rel ),
+		true
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'lc_mjp2027_enqueue_subtitle_panel' );

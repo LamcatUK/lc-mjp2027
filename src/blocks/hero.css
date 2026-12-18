@@ -1,0 +1,163 @@
+.hero {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	background-color: var(--col-white);
+	color: var(--col-black);
+}
+
+/* The banner variant sits on a dark photo */
+.hero--banner {
+	background-color: var(--col-primary-900);
+	color: var(--col-white);
+}
+
+.hero__inner {
+	position: relative;
+	display: grid;
+	gap: var(--space-4);
+	align-items: center;
+}
+
+.hero__content {
+	padding-block: var(--space-5);
+}
+
+.hero__intro {
+	font-size: var(--fs-base);
+}
+
+/* Accreditation badges in the split hero are larger than the banner's */
+.hero--split .badges img {
+	max-width: 200px;
+	max-height: 110px;
+}
+
+.hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	margin-block: var(--space-4);
+}
+
+.hero__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Split: text left, image right, image bleeds to the edge on desktop */
+.hero--split .hero__media {
+	position: relative;
+	min-height: 220px;
+}
+
+.hero--split .hero__image {
+	position: absolute;
+	inset: 0;
+}
+
+@media (min-width: 768px) {
+	.hero--split {
+		min-height: 550px;
+	}
+
+	.hero--split .hero__inner {
+		grid-template-columns: 1fr 1fr;
+		min-height: 550px;
+		align-items: stretch;
+	}
+
+	.hero--split .hero__content {
+		align-self: center;
+	}
+
+	.hero--split .hero__media {
+		min-height: 100%;
+	}
+}
+
+/* Split hero on phones: as on the old site, the photo fills the screen behind a
+   navy gradient and the text sits over it in white. */
+@media (max-width: 767px) {
+	.hero--split:has(.hero__media) {
+		color: var(--col-white);
+		text-shadow: 0 2px 4px rgb(0 0 0 / 0.3);
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: linear-gradient(135deg, hsl(224 48% 18% / 0.9) 0%, hsl(224 48% 18% / 0.8) 50%, hsl(224 48% 18% / 0.6) 100%);
+			mix-blend-mode: multiply;
+		}
+
+		.hero__inner {
+			position: static;
+			min-height: calc(100svh - var(--nav-height));
+			align-content: center;
+		}
+
+		.hero__content {
+			padding-inline: 1.375rem;
+		}
+
+		.hero__media {
+			position: absolute;
+			inset: 0;
+			z-index: -2;
+			min-height: 0;
+		}
+	}
+}
+
+/* Banner: centred over a full-bleed photo */
+.hero--banner {
+	min-height: 650px;
+	display: grid;
+	text-align: center;
+
+	> .hero__image {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+	}
+
+	.hero__overlay {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: hsl(224 48% 18% / 0.9);
+	}
+
+	.hero__inner {
+		justify-items: center;
+		align-content: center;
+	}
+
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.hero__title {
+		max-width: 30ch;
+	}
+
+	.hero__actions,
+	.badges {
+		justify-content: center;
+	}
+}
+
+.hero__pre-title {
+	font-family: var(--font-family-heading);
+	font-weight: var(--fw-600);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--col-accent-400);
+	margin-bottom: var(--space-2);
+}

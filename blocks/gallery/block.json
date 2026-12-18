@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lc-mjp2027/gallery",
+	"title": "Gallery",
+	"category": "lc-mjp2027",
+	"icon": "format-gallery",
+	"description": "Photo grid with a lightbox.",
+	"attributes": {
+		"imageIds": {
+			"type": "array",
+			"default": []
+		},
+		"imageUrls": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": false
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

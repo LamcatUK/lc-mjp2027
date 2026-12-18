@@ -8,28 +8,33 @@
  */
 
 :root {
-  /* Colour palette — rename/replace per project, keep the slug shape */
+  /* Colour palette — MJP brand */
   --col-white: #ffffff;
   --col-black: #000000;
-  --col-grey-100: #f5f5f5;
-  --col-grey-300: #d9d9d9;
-  --col-grey-700: #4a4a4a;
-  --col-blue-700: #1d4ed8;
+  --col-primary-900: hsl(224 48% 18%);
+  --col-primary-200: hsl(221 24% 87%);
+  --col-secondary-100: hsl(220 16% 96%);
+  --col-accent-400: hsl(42 91% 50%);
+  --col-accent-400-hover: hsl(42 91% 40%);
+  --col-accent-400-active: hsl(42 91% 35%);
 
-  --col-primary: var(--col-blue-700);
+  --col-primary: var(--col-primary-900);
   --col-body: var(--col-black);
   --col-body-bg: var(--col-white);
 
   /* Type scale */
-  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --fs-base: 1rem;
-  --fs-h1: clamp(2rem, 1.6rem + 2vw, 3rem);
-  --fs-h2: clamp(1.6rem, 1.35rem + 1.25vw, 2.25rem);
-  --fs-h3: clamp(1.3rem, 1.15rem + 0.75vw, 1.75rem);
-  --fs-h4: 1.25rem;
+  --font-family-base: "Lato", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-heading: "Work Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs-base: clamp(1rem, 0.95rem + 0.4vw, 1.125rem);
+  --fs-h1: clamp(2.25rem, 1.2rem + 2.5vw, 3rem);
+  --fs-h2: clamp(1.75rem, 1.1rem + 1.5vw, 2.25rem);
+  --fs-h3: clamp(1.25rem, 1.05rem + 0.8vw, 1.5rem);
+  --fs-h4: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
   --fs-h5: 1.1rem;
   --fs-h6: 1rem;
-  --fs-small: 0.875rem;
+  --fs-small: clamp(0.875rem, 0.82rem + 0.3vw, 0.9375rem);
+  --fs-tiny: clamp(0.75rem, 0.7rem + 0.25vw, 0.9375rem);
+  --fw-300: 300;
   --fw-400: 400;
   --fw-600: 600;
   --fw-700: 700;
@@ -56,13 +61,14 @@
   /* Radii / shadows / motion */
   --radius-sm: 0.25rem;
   --radius-lg: 0.5rem;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
-  --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.12);
-  --transition: 150ms ease-in-out;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.18), 0 1px 3px rgb(0 0 0 / 0.12);
+  --shadow-md: 0 4px 6px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 8px 12px rgb(0 0 0 / 0.1), 0 4px 6px rgb(0 0 0 / 0.08);
+  --transition: 250ms ease-out;
 
   /* Layout */
-  --container-max-width: 1320px;
-  --container-padding: var(--space-3);
+  --container-max-width: 1360px;
+  --container-padding: 0.75rem;
   --grid-columns: 12;
   --grid-gutter: var(--space-3);
 
@@ -71,5 +77,5 @@
 	   a new class per layout. Smaller value = more columns fit. */
   --grid-min: 16rem;
 
-  --nav-height: 4rem;
+  --nav-height: 4.6rem;
 }
