@@ -916,3 +916,26 @@ figcaption {
 .wpcf7 select {
 	border-color: hsl(220 9% 46%);
 }
+
+/* Entrance fade (src/js/scroll-animate.js adds .has-reveal only when it can run) */
+.has-reveal [data-reveal] {
+	opacity: 0;
+}
+
+/* Transition only on the way in, so hiding at load is instant */
+.has-reveal [data-reveal].is-revealed {
+	opacity: 1;
+	transition: opacity 600ms ease-out;
+}
+
+@media print {
+	.has-reveal [data-reveal] {
+		opacity: 1;
+	}
+}
+
+/* Hold the page still behind the open lightbox */
+html:has(dialog.lightbox[open]) {
+	overflow: hidden;
+	scrollbar-gutter: stable;
+}

@@ -30,7 +30,7 @@ $terms = ! empty( $attributes['showFilter'] ) ? get_terms(
 $wrapper = get_block_wrapper_attributes( array( 'class' => 'project-index' ) );
 ?>
 <section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
-	<div class="container section" data-project-index>
+	<div class="container section" data-reveal data-project-index>
 		<?php if ( $terms && ! is_wp_error( $terms ) ) { ?>
 			<div class="project-index__filter">
 				<label for="workTypeFilter">Filter by Work Type:</label>

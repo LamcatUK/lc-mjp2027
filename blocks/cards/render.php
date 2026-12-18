@@ -27,7 +27,7 @@ if ( 'panels' === $variant ) {
 $wrapper = get_block_wrapper_attributes( array( 'class' => implode( ' ', $classes ) ) );
 ?>
 <section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
-	<div class="container section">
+	<div class="container section" data-reveal>
 		<?php if ( ! empty( $attributes['title'] ) || ! empty( $attributes['intro'] ) ) { ?>
 			<div class="section__head<?php echo $centre ? ' text-center' : ''; ?>">
 				<?php if ( ! empty( $attributes['title'] ) ) { ?>

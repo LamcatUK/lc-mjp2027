@@ -11,7 +11,7 @@ $points  = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string)
 $wrapper = get_block_wrapper_attributes( array( 'class' => 'accreditations' ) );
 ?>
 <section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
-	<div class="container section">
+	<div class="container section" data-reveal>
 		<?php if ( ! empty( $attributes['title'] ) ) { ?>
 			<p class="accreditations__title"><?php echo esc_html( $attributes['title'] ); ?></p>
 		<?php } ?>

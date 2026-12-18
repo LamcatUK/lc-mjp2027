@@ -18,7 +18,7 @@ $wrapper = get_block_wrapper_attributes( array( 'class' => 'project-facts' ) );
 	<?php if ( ! empty( $attributes['title'] ) ) { ?>
 		<h2 class="h4"><?php echo esc_html( $attributes['title'] ); ?></h2>
 	<?php } ?>
-	<dl class="project-facts__list">
+	<dl class="project-facts__list" data-reveal>
 		<?php foreach ( $rows as $row ) { ?>
 			<div class="project-facts__row">
 				<dt><?php echo esc_html( $row['label'] ?? '' ); ?></dt>

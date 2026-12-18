@@ -75,8 +75,8 @@ function lc_mjp2027_enqueue_fonts() {
 function lc_mjp2027_enqueue_scripts() {
 
 	// lc_mjp2027_enqueue_vendor( 'gsap', 'gsap.min.js' );
-	// lc_mjp2027_enqueue_vendor( 'lenis-style', 'lenis.css', true );
-	// lc_mjp2027_enqueue_vendor( 'lenis', 'lenis.min.js' );
+	lc_mjp2027_enqueue_vendor( 'lenis-style', 'lenis.css', true );
+	lc_mjp2027_enqueue_vendor( 'lenis', 'lenis.min.js' );
 
 	$rel = '/js/theme.min.js';
 	$abs = get_stylesheet_directory() . $rel;

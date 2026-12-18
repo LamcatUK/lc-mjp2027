@@ -48,7 +48,7 @@ for ( $i = 0; count( $slides ) < 8 && $i < 8 * $count * 10; $i++ ) {
 $wrapper = get_block_wrapper_attributes( array( 'class' => 'project-carousel' ) );
 ?>
 <section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
-	<div class="container section">
+	<div class="container section" data-reveal>
 		<?php if ( ! empty( $attributes['title'] ) || ! empty( $attributes['intro'] ) ) { ?>
 			<div class="section__head text-center">
 				<?php if ( ! empty( $attributes['title'] ) ) { ?>

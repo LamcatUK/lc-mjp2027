@@ -13,6 +13,8 @@ export function initLenis() {
 
 	const lenis = new window.Lenis({
 		lerp: 0.1,
+		// Leave the wheel alone over open dialogs (lightbox, menus).
+		prevent: (node) => node.tagName === 'DIALOG',
 	});
 
 	if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {

@@ -15,7 +15,7 @@ if ( ! $ids ) {
 $wrapper = get_block_wrapper_attributes( array( 'class' => 'gallery' ) );
 ?>
 <section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
-	<div class="container section">
+	<div class="container section" data-reveal>
 		<ul class="gallery__grid" data-lightbox>
 			<?php foreach ( $ids as $id ) { ?>
 				<li>

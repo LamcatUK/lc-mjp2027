@@ -7,6 +7,8 @@ import { initCarousels } from './carousel';
 import { initLightboxes } from './lightbox';
 import { initProjectFilter } from './project-filter';
 import { initTracking } from './tracking';
+import { initScrollAnimate } from './scroll-animate';
+import { initLenis } from './lenis-init';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initNavToggle();
@@ -18,4 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	initLightboxes();
 	initProjectFilter();
 	initTracking();
+	initScrollAnimate();
+	initLenis();
 });

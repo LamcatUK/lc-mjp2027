@@ -437,6 +437,67 @@
 	  });
 	}
 
+	/**
+	 * Entrance fade for [data-reveal] elements, matching the old site's AOS "fade":
+	 * 600ms ease-out, once, starting when the element is 120px into the viewport.
+	 *
+	 * Content is only hidden once this script has run, so it stays visible without
+	 * JavaScript, and nothing is hidden for visitors who prefer reduced motion.
+	 */
+	function initScrollAnimate() {
+	  const elements = document.querySelectorAll('[data-reveal]');
+	  if (!elements.length || !('IntersectionObserver' in window)) return;
+	  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	  const observer = new IntersectionObserver(entries => {
+	    entries.forEach(entry => {
+	      // Anything already scrolled past is revealed too, e.g. after jumping to an anchor.
+	      if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+	      entry.target.classList.add('is-revealed');
+	      observer.unobserve(entry.target);
+	    });
+	  }, {
+	    rootMargin: '0px 0px -120px 0px'
+	  });
+	  document.documentElement.classList.add('has-reveal');
+	  elements.forEach(element => observer.observe(element));
+	}
+
+	/**
+	 * Smooth scroll via Lenis, synced with GSAP ScrollTrigger through a single
+	 * gsap-ticker-driven loop — this sync is the whole point: Lenis on its own
+	 * rAF loop leaves ScrollTrigger reading native scroll positions that no
+	 * longer match what's on screen, desyncing every scroll-driven trigger on
+	 * the page. Self-guarding: no-ops if the Lenis global isn't present;
+	 * reduced-motion visitors get native scrolling instead of a hijacked one.
+	 */
+	function initLenis() {
+	  if (typeof window.Lenis === 'undefined') return;
+	  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	  const lenis = new window.Lenis({
+	    lerp: 0.1,
+	    // Leave the wheel alone over open dialogs (lightbox, menus).
+	    prevent: node => node.tagName === 'DIALOG'
+	  });
+	  if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+	    try {
+	      window.gsap.registerPlugin(window.ScrollTrigger);
+	      lenis.on('scroll', window.ScrollTrigger.update);
+	      window.gsap.ticker.add(time => {
+	        lenis.raf(time * 1000);
+	      });
+	      window.gsap.ticker.lagSmoothing(0);
+	      return;
+	    } catch (error) {
+	      // Fall through to a standalone rAF loop below.
+	    }
+	  }
+	  function raf(time) {
+	    lenis.raf(time);
+	    requestAnimationFrame(raf);
+	  }
+	  requestAnimationFrame(raf);
+	}
+
 	document.addEventListener('DOMContentLoaded', () => {
 	  initNavToggle();
 	  initHeaderScroll();
@@ -447,6 +508,8 @@
 	  initLightboxes();
 	  initProjectFilter();
 	  initTracking();
+	  initScrollAnimate();
+	  initLenis();
 	});
 
 })();

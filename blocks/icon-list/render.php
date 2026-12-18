@@ -11,7 +11,7 @@ $items   = array_filter( (array) ( $attributes['items'] ?? array() ), 'is_array'
 $wrapper = get_block_wrapper_attributes( array( 'class' => 'icon-list' ) );
 ?>
 <section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
-	<div class="container section icon-list__inner">
+	<div class="container section icon-list__inner" data-reveal>
 		<div class="icon-list__intro">
 			<?php if ( ! empty( $attributes['title'] ) ) { ?>
 				<h2><?php echo esc_html( $attributes['title'] ); ?></h2>

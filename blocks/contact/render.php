@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 $wrapper = get_block_wrapper_attributes( array( 'class' => 'contact has-secondary-100-background-color' ) );
 ?>
 <section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
-	<div class="container section contact__inner">
+	<div class="container section contact__inner" data-reveal>
 		<div class="contact__details">
 			<?php if ( ! empty( $attributes['title'] ) ) { ?>
 				<h2><?php echo esc_html( $attributes['title'] ); ?></h2>

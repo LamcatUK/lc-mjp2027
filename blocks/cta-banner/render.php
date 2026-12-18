@@ -18,7 +18,7 @@ $wrapper = get_block_wrapper_attributes( array( 'class' => 'cta-banner' ) );
 		<img class="cta-banner__image" src="<?php echo esc_url( get_theme_file_uri( 'img/cta-bg.jpg' ) ); ?>" alt="" loading="lazy">
 	<?php } ?>
 	<div class="cta-banner__overlay"></div>
-	<div class="container cta-banner__content">
+	<div class="container cta-banner__content" data-reveal>
 		<div class="cta-banner__text">
 			<?php if ( ! empty( $attributes['title'] ) ) { ?>
 				<h2 class="h1 cta-banner__title"><?php echo esc_html( $attributes['title'] ); ?></h2>

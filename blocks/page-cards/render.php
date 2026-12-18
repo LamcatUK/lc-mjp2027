@@ -41,7 +41,7 @@ $h_class = ! empty( $attributes['smallHeading'] ) ? 'h3' : $tag;
 $wrapper = get_block_wrapper_attributes( array( 'class' => 'page-cards page-cards--' . ( $is_list ? 'list' : 'image' ) . ( 'list-split' === $layout ? ' page-cards--split' : '' ) ) );
 ?>
 <section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
-	<div class="container section">
+	<div class="container section" data-reveal>
 		<div class="page-cards__layout">
 		<?php if ( ! empty( $attributes['title'] ) || ! empty( $attributes['intro'] ) ) { ?>
 			<div class="section__head<?php echo $centre ? ' text-center' : ''; ?>">

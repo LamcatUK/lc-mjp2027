@@ -27,7 +27,7 @@ $accordion_name = wp_unique_id( 'faq-' );
 $wrapper        = get_block_wrapper_attributes( array( 'class' => 'faq' ) );
 ?>
 <section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() already escapes. ?>>
-	<div class="container section">
+	<div class="container section" data-reveal>
 		<?php if ( ! empty( $attributes['title'] ) ) { ?>
 			<h2><?php echo esc_html( $attributes['title'] ); ?></h2>
 		<?php } ?>
