@@ -105,9 +105,9 @@ function lc_mjp2027_icon_choices() {
 function lc_mjp2027_badges( $class = 'badges' ) {
 	?>
 	<div class="<?php echo esc_attr( $class ); ?>">
-		<img src="<?php echo esc_url( get_theme_file_uri( 'img/napit-logo.png' ) ); ?>" alt="NAPIT Approved Electrician" width="460" height="175" loading="lazy">
+		<img src="<?php echo esc_url( get_theme_file_uri( 'img/napit-logo.webp' ) ); ?>" alt="NAPIT Approved Electrician" width="400" height="152">
 		<a href="https://trustedtraders.which.co.uk/businesses/mjp-electrical-contractors-ltd/" target="_blank" rel="noopener noreferrer">
-			<img src="<?php echo esc_url( get_theme_file_uri( 'img/which.png' ) ); ?>" alt="Which? Trusted Trader" width="460" height="175" loading="lazy">
+			<img src="<?php echo esc_url( get_theme_file_uri( 'img/which.webp' ) ); ?>" alt="Which? Trusted Trader" width="278" height="220">
 		</a>
 	</div>
 	<?php

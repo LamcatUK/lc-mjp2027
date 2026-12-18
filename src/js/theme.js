@@ -9,6 +9,7 @@ import { initProjectFilter } from './project-filter';
 import { initTracking } from './tracking';
 import { initScrollAnimate } from './scroll-animate';
 import { initLenis } from './lenis-init';
+import { initLazyTrustindex } from './lazy-trustindex';
 
 document.addEventListener('DOMContentLoaded', () => {
 	initNavToggle();
@@ -22,4 +23,5 @@ document.addEventListener('DOMContentLoaded', () => {
 	initTracking();
 	initScrollAnimate();
 	initLenis();
+	initLazyTrustindex();
 });

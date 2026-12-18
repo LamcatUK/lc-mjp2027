@@ -133,3 +133,25 @@ function lc_mjp2027_cf7_fill_time_spam_filter( $spam ) {
 	return ( time() - (int) $issued_at ) < $minimum_seconds;
 }
 add_filter( 'wpcf7_spam', 'lc_mjp2027_cf7_fill_time_spam_filter' );
+
+/*
+ * Load Contact Form 7's CSS and JS only on pages that actually print a form.
+ */
+add_filter( 'wpcf7_load_js', '__return_false' );
+add_filter( 'wpcf7_load_css', '__return_false' );
+
+/**
+ * Enqueue them when the form shortcode runs.
+ *
+ * @param mixed  $output Short-circuit value, passed through untouched.
+ * @param string $tag    Shortcode name.
+ * @return mixed
+ */
+function lc_mjp2027_cf7_assets_on_demand( $output, $tag ) {
+	if ( ( 'contact-form-7' === $tag || 'contact-form' === $tag ) && function_exists( 'wpcf7_enqueue_scripts' ) ) {
+		wpcf7_enqueue_scripts();
+		wpcf7_enqueue_styles();
+	}
+	return $output;
+}
+add_filter( 'pre_do_shortcode_tag', 'lc_mjp2027_cf7_assets_on_demand', 10, 2 );
